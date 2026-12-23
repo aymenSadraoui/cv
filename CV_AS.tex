@@ -1,7 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 
 % ---------- PACKAGES ----------
-\usepackage[a4paper,left=0.52in,right=0.52in,top=0.42in,bottom=0.44in]{geometry}
+\usepackage[a4paper,left=0.55in,right=0.55in,top=0.45in,bottom=0.45in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{carlito}
@@ -10,6 +10,7 @@
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage{tabularx}
 \renewcommand{\familydefault}{\sfdefault}
 
 % ---------- COLORS ----------
@@ -21,7 +22,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \pdfgentounicode=1
-\renewcommand{\baselinestretch}{0.98}
+
 
 % ---------- HYPERREF ----------
 \hypersetup{
@@ -34,82 +35,78 @@
 \urlstyle{same}
 
 % ---------- SECTION FORMAT ----------
-\titleformat{\section}
-  {\large\bfseries\color{accent}}{}{0em}{}
-  [\vspace{2pt}\titlerule\vspace{2pt}]
-\titlespacing{\section}{0pt}{6pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0em}{\MakeUppercase}[\vspace{1pt}{\titlerule[0.8pt]}]
+\titlespacing{\section}{0pt}{12pt}{6pt}
 
 % ---------- CV COMMANDS ----------
-\newcommand{\resumeItem}[1]{\item #1}
-\newenvironment{resumeItemize}{
-  \begin{itemize}[leftmargin=12pt,itemsep=2pt,topsep=1pt,parsep=0pt,label=\textbullet]
-}{
-  \end{itemize}
-}
-\newcommand{\resumeEntry}[4]{
-  \textbf{#1} \hfill \textbf{#2} \\
-  \textit{#3} \hfill \textit{#4} \\[1pt]
-}
-\newcommand{\skillItem}[2]{\textbf{#1}\\#2\par\vspace{1pt}}
-\newcommand{\resumeProjectEntry}[2]{\textbf{#1}\\\textit{#2}\\[1pt]}
+\newenvironment{bullets}{\begin{itemize}[leftmargin=11pt,itemsep=1.5pt,topsep=3pt,parsep=0pt,label=\textcolor{accent}{\textbullet}]}{\end{itemize}}
+% role, dates, organisation, place
+\newcommand{\entry}[4]{\textbf{\color{primary}#1}\hfill\textbf{\color{primary}#2}\par
+  {\color{darkgray}#3\hfill #4}\par}
+% label column + text column
+\newenvironment{rows}{\par\renewcommand{\arraystretch}{1.2}\tabularx{\linewidth}{@{}>{\leavevmode\bfseries\color{primary}}p{0.17\linewidth}X@{}}}{\endtabularx\par}
 
+\linespread{1.05}
 \begin{document}
 
 % ---------- HEADER ----------
-\begin{center}
-  {\Huge \textbf{\color{primary}Aymen Sadraoui, Ph.D.}}\\[3pt]
-  {\large \textbf{Machine Learning Engineer \& Data Scientist}}\\[2pt]
-  {\small Computer Vision $\cdot$ Deep Learning $\cdot$ MLOps $\cdot$ Data Engineering}\\[4pt]
-  \small
-  Paris, France $\cdot$
-  \href{mailto:aymensadraoui1919@gmail.com}{aymensadraoui1919@gmail.com} $\cdot$
-  +33 7 65 68 52 67 $\cdot$
-  \href{https://aymensadraoui.github.io/}{Portfolio} $\cdot$
-  \href{https://www.linkedin.com/in/aymen-sadraoui-ph-d-abb571288/}{LinkedIn} $\cdot$
-  \href{https://github.com/aymenSadraoui}{GitHub}
-\end{center}
-\vspace{-3pt}
+{\fontsize{24}{28}\selectfont\bfseries\color{primary}Aymen Sadraoui, Ph.D.}\par\vspace{3pt}
+{\large\bfseries\color{accent}Machine Learning Engineer \& Data Scientist}\par\vspace{4pt}
+{\small Paris, France \quad|\quad +33 7 65 68 52 67 \quad|\quad
+  \href{mailto:aymensadraoui1919@gmail.com}{aymensadraoui1919@gmail.com} \quad|\quad
+  \href{https://www.linkedin.com/in/aymen-sadraoui-ph-d-abb571288/}{LinkedIn} \quad|\quad
+  \href{https://github.com/aymenSadraoui}{GitHub} \quad|\quad
+  \href{https://aymensadraoui.github.io/}{Portfolio}}\par\vspace{7pt}
+Ph.D. in AI specializing in \textbf{computer vision and medical imaging}. Experienced in developing and validating DL models for medical image analysis, and in building reproducible ML pipelines with \textbf{Python, PyTorch and Docker}.\par
 
-% ---------- SUMMARY ----------
-\section*{Professional Summary}
-Ph.D. in Machine Learning and Artificial Intelligence with experience developing and deploying machine learning solutions across medical imaging and computational pathology. Strong expertise in \textbf{Python, PyTorch, computer vision, deep learning, representation learning, and few-shot learning}. Experienced in building automated data-processing pipelines, developing predictive models, and integrating containerized AI applications into clinical workflows. Author and co-author of peer-reviewed publications at \textbf{CVPR, ISBI, and ICIP}, combining advanced ML research with practical software and data engineering.
+\section{Skills}
+\begin{rows}
+  Programming & Python, SQL, NumPy, pandas, Linux \\
+  Machine Learning & PyTorch, scikit-learn, OpenCV, classification, segmentation, feature extraction, self-supervised and few-shot learning, model evaluation \\
+  Medical Imaging & Computational pathology, whole-slide image (WSI) analysis, stain normalization, histopathology, DICOM, OpenSlide, NiBabel, image quality control \\
+  Data \& MLOps & ETL/ELT pipelines, experiment tracking (MLflow), data versioning (DVC), Docker, Git, CI/CD, FastAPI, Pydantic \\
+  Languages & French (fluent), English (fluent), Arabic (native) \\
+\end{rows}
 
-% ---------- TECHNICAL SKILLS ----------
-\section*{Technical Skills}
-\skillItem{ML \& Deep Learning}{Python, PyTorch, Scikit-learn, CNNs, representation learning, few-shot learning, predictive modeling}
-\skillItem{Computer Vision}{OpenCV, OpenSlide, DICOM, whole-slide image processing, image classification, segmentation, image quality control}
-\skillItem{Data Engineering}{ETL/ELT pipelines, data ingestion, multi-center dataset processing, large-scale image processing}
-\skillItem{MLOps \& Tools}{Linux, Docker, MLflow, Git, CI/CD, Streamlit, FastAPI, Optuna, model evaluation, calibration, data-drift analysis}
-\skillItem{Languages}{French (Fluent), English (Fluent), Arabic (Native)}
+\section{Experience}
+\entry{Data Scientist \& Machine Learning Engineer}{Feb 2026\textendash{}Present}{Deemea}{Paris}
+\begin{bullets}
+  \item Automated \textbf{DICOM pipelines} linking hospital PACS and cloud platforms for multi-center clinical studies.
+  \item Developed deep learning \textbf{quality control} to flag motion artifacts, slice mismatches and corrupted data.
+  \item Created \textbf{segmentation and classification} models for CT, X-ray and MRI in orthopedics, oncology and rheumatology.
+  \item Deployed \textbf{PyTorch} services in \textbf{Docker}, adding pre-annotations and 3D visualization to clinical workflows.
+  \item Established \textbf{MLOps} checks for calibration and data drift across multi-site hospital data.
+  \item Translated radiologists' needs into production-ready AI features alongside software engineers.
+\end{bullets}
+\vspace{5pt}
+\entry{Ph.D. Researcher, Machine Learning \& Computational Pathology}{Jan 2022 \textendash{} Jan 2026}{CentraleSupélec (OPIS / CVN) \& AP-HP Hôpital Bicêtre}{Gif-sur-Yvette}
+\begin{bullets}
+  \item Built pipelines to tile and curate \textbf{4+ TB} of gigapixel whole-slide images (OpenSlide, OpenCV, PyTorch).
+  \item Trained models for liver cancer diagnosis, architecture classification and early recurrence prediction.
+  \item Achieved \textbf{82.3\% accuracy} in architecture classification on the external Henri-Mondor cohort.
+  \item Designed \textbf{unrolled proximal networks} (AlterPGA family) for stain separation and normalization.
+  \item Advanced \textbf{few-shot learning} with UNEM and U-PADDLE (80.3\% accuracy, 100-shot benchmark).
+  \item Partnered with pathologists to turn histopathological criteria into predictive features.
+\end{bullets}
 
-% ---------- EXPERIENCE ----------
-% Before submitting, add quantified workload/performance figures for Deemea where disclosure is permitted.
-\input{experiences_revised.tex}
+\section{Education}
+\entry{Ph.D. in Machine Learning \& Artificial Intelligence}{2022 \textendash{} 2026}{CentraleSupélec, Université Paris-Saclay. Thesis: \href{https://theses.fr/2026UPAST010}{AI for hepatocellular carcinoma diagnosis and prognosis}}{}
+\vspace{4pt}
+\entry{Engineering Degree in Signals and Systems Processing}{2018 \textendash{} 2021}{École Polytechnique de Tunisie}{La Marsa}
 
-% The second page groups selected projects, publications, and qualifications.
-\newpage
+\section{Publications}
+\begin{rows}
+  CVPR 2025 & UNEM: UNrolled Generalized EM for Transductive Few-Shot Learning \\
+  ISBI 2026 & A Proximal Approach for Stain Separation and Normalization of Whole-Slide Histopathological Images \\
+  Am.\ J.\ Pathol.\ 2024 & Deep Learning Classification and Quantification of Pejorative and Nonpejorative Architectures in Resected Hepatocellular Carcinoma from Digital Histopathologic Images \\
+  ICIP 2024 & Unrolled Projected Gradient Algorithm for Stain Separation in Digital Histopathological Images \\
+  ISBI 2024 & A Transductive Few-Shot Learning Approach for Classification of Digital Histopathological Slides from Liver Cancer \\
+\end{rows}
 
-% ---------- PUBLICATIONS ----------
-% Add DOI or publisher links after checking the final bibliographic records and publication status.
-\section*{Publications}
-\begin{resumeItemize}
-  \resumeItem{\textbf{Sadraoui, A.}, et al. (2026). A Proximal Approach for Stain Separation and Normalization of Whole-Slide Histopathological Images. \textit{IEEE International Symposium on Biomedical Imaging (ISBI)}.}
-  \resumeItem{\textbf{Sadraoui, A.}, et al. (2025). UNEM: UNrolled Generalized EM for Transductive Few-Shot Learning. \textit{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}.}
-  \resumeItem{\textbf{Sadraoui, A.}, et al. (2024). Deep Learning Classification and Quantification of Pejorative and Nonpejorative Architectures in Resected Hepatocellular Carcinoma from Digital Histopathologic Images. \textit{The American Journal of Pathology}.}
-  \resumeItem{\textbf{Sadraoui, A.}, et al. (2024). Unrolled Projected Gradient Algorithm for Stain Separation in Digital Histopathological Images. \textit{IEEE International Conference on Image Processing (ICIP)}.}
-  \resumeItem{\textbf{Sadraoui, A.}, et al. (2024). A Transductive Few-Shot Learning Approach for Classification of Digital Histopathological Slides from Liver Cancer. \textit{IEEE International Symposium on Biomedical Imaging (ISBI)}.}
-\end{resumeItemize}
-
-% ---------- EDUCATION ----------
-\section*{Education}
-\resumeEntry{Ph.D. in Machine Learning \& Artificial Intelligence}{2022 -- 2026}{CentraleSupélec, Université Paris-Saclay}{Gif-sur-Yvette, France}
-\resumeEntry{Engineering Degree in Signals and Systems Processing}{2018 -- 2021}{École Polytechnique de Tunisie}{La Marsa, Tunisia}
-
-% ---------- ACHIEVEMENTS ----------
-\section*{Achievements}
-\begin{resumeItemize}
-  \resumeItem{\textbf{1st Place:} Lung Transplant Rejection Challenge, organized by Hôpital Foch and the Health Data Hub (2024).}
-  \resumeItem{\textbf{National Rank 63 / 1,773 (Top 3\%):} National Engineering Entrance Exam, Tunisia (2018).}
-\end{resumeItemize}
+\section{Awards}
+\begin{rows}
+  1st place & Lung Transplant Rejection Challenge, Hôpital Foch and Health Data Hub (2024) \\
+  Top 3\% & National Engineering Entrance Exam, Tunisia: ranked 63 of 1,773 (2018) \\
+\end{rows}
 
 \end{document}
